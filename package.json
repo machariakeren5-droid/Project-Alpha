@@ -1,0 +1,21 @@
+{
+  "name": "project-alpha",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,magenta \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "npm run dev -w @alpha/server",
+    "dev:web": "npm run dev -w @alpha/web",
+    "build": "npm run build -w @alpha/web",
+    "start": "npm run start -w @alpha/server",
+    "typecheck": "npm run typecheck -w @alpha/shared && npm run typecheck -w @alpha/server && npm run typecheck -w @alpha/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2"
+  }
+}
